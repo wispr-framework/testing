@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          coverage: none
+
+      - name: Install the kernel the fixture boots
+        run: composer install --no-interaction --prefer-dist
+
+      - name: The client and its responses
+        run: php tests/app.php
+
+      - name: Sessions and CSRF across requests
+        run: php tests/csrf.php

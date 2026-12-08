@@ -1,0 +1,19 @@
+{
+    "name": "wispr/testing",
+    "description": "In-process HTTP testing for Wispr applications",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.6"
+    },
+    "require-dev": {
+        "wispr/core": "^0.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Wispr\\Testing\\": "src/"
+        }
+    },
+    "minimum-stability": "alpha",
+    "prefer-stable": true
+}
