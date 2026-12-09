@@ -8,8 +8,19 @@ declare(strict_types=1);
  * says where the kernel lives rather than the package reaching into apps/.
  */
 if (PHP_VERSION_ID < 80600) {
-    fwrite(STDERR, "Wispr requires PHP 8.6 or newer, this is " . PHP_VERSION . ".\n");
-    exit(1);
+    $message = 'Wispr requires PHP 8.6 or newer, this is ' . PHP_VERSION . '.';
+
+    // STDERR is defined in the CLI SAPI only. A web server that meets this
+    // guard must answer a 500, not die of an undefined constant.
+    if (PHP_SAPI === 'cli') {
+        fwrite(STDERR, $message . PHP_EOL);
+        exit(1);
+    }
+
+    http_response_code(500);
+    header('Content-Type: text/plain; charset=utf-8');
+    echo $message;
+    exit;
 }
 
 $kernel = dirname(__DIR__, 5) . '/src/';
